@@ -1,0 +1,541 @@
+/* ==========================================
+   PROJECTS — LANDSCAPE EDITORIAL LAYOUT
+   ========================================== */
+
+.project-container {
+    padding-top: 0;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================
+   DISPLAY AREA
+   ========================================== */
+
+.project-display {
+    width: 100%;
+    padding: 0;
+    overflow: visible;
+}
+
+.project-content {
+    display: none;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.project-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   FILTER BAR
+   ========================================== */
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 0;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    padding: 12px 0;
+    margin-right: 28px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--gray-300);
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--black);
+    transition: width 0.2s;
+}
+
+.filter-btn:hover { color: var(--black); }
+.filter-btn:hover::after { width: 100%; }
+.filter-btn.active { color: var(--black); font-weight: 500; }
+.filter-btn.active::after { width: 100%; }
+
+/* ==========================================
+   WORK LIST
+   ========================================== */
+
+.work-list {
+    margin-top: 0;
+}
+
+.work-row {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.25s;
+}
+
+.row-top {
+    display: grid;
+    grid-template-columns: 130px 1fr 210px;
+    column-gap: 40px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+.work-row:hover {}
+
+.row-left {
+    padding-top: 3px;
+}
+
+.sector-pill {
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 100px;
+    padding: 4px 13px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.sector-pill--interactive { color: var(--gray-700); }
+.sector-pill--uiux        { color: #7C3AED; }
+.sector-pill--film        { color: #C2410C; }
+.sector-pill--photo       { color: #15803D; }
+
+.row-text {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.row-name {
+    font-weight: 600;
+    color: var(--black);
+}
+
+.row-desc {
+    font-weight: 400;
+    color: var(--gray-500);
+}
+
+.row-images {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+}
+
+.row-img-wrap {
+    overflow: hidden;
+    background: var(--bg-subtle);
+}
+
+.row-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.work-row:hover .row-img-wrap img {
+    transform: scale(1.04);
+}
+
+.row-images--custom {
+    align-items: start;
+    gap: 40px;
+}
+
+.row-images--custom .row-img-wrap img {
+    height: auto;
+    width: 100%;
+    display: block;
+    object-fit: unset;
+}
+
+.row-right {
+    padding-top: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--gray-500);
+    line-height: 1.9;
+    text-align: right;
+}
+
+.row-service-div {
+    margin: 0 5px;
+    color: var(--gray-300);
+}
+
+/* ==========================================
+   PROJECT DETAIL — OMMO STYLE
+   ========================================== */
+
+.detail-layout {
+    min-height: 100vh;
+}
+
+/* Left: stacked images — leaves 35% for the fixed right panel */
+.detail-images {
+    width: 65%;
+    padding: 40px 40px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dimg-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dimg-dots {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+    color: var(--gray-300);
+    font-size: 0.5rem;
+}
+
+.dimg-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.dimg-video {
+    aspect-ratio: 16/9;
+}
+
+.dimg-video iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+
+/* Right: fixed info panel */
+.detail-info {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: calc((100vw - var(--sidebar-w, 96px)) * 0.35);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 40px 40px 36px;
+    background: var(--bg);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.detail-info::-webkit-scrollbar { display: none; }
+
+.dtitle {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+.ddesc {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--gray-500);
+    margin-bottom: 28px;
+}
+
+.ddesc b, .dmeta b {
+    color: var(--black);
+    font-weight: 700;
+}
+
+.dmeta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dmeta p {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+}
+
+.dmeta a {
+    color: var(--gray-500);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.dmeta a:hover { color: var(--black); }
+
+.detail-info-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+}
+
+.dnav-btn {
+    background: none;
+    border: none;
+    color: var(--gray-500);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.dnav-btn:hover { color: var(--black); }
+
+/* ==========================================
+   PROJECT DETAIL — LEGACY (unused)
+   ========================================== */
+
+.detail-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    margin-bottom: 80px;
+}
+
+.detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.back-btn--hero {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    color: white !important;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+}
+
+.detail-content {
+    padding: 0 48px 120px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--gray-500, #666);
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    cursor: pointer;
+    margin-bottom: 56px;
+    transition: color 0.3s;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    color: var(--black);
+}
+
+.detail-header {
+    margin-bottom: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+}
+
+.detail-category {
+    color: var(--blue, #0066ff);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.detail-body h2,
+.detail-header h2 {
+    font-family: var(--font-body, sans-serif);
+    font-style: normal;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.detail-description {
+    max-width: 640px;
+    line-height: 1.75;
+    color: var(--gray-500, #555);
+    font-size: 1.05rem;
+}
+
+.narrative-section {
+    margin-bottom: 56px;
+    max-width: 680px;
+}
+
+.narrative-section .section-label {
+    margin-bottom: 16px;
+}
+
+.narrative-section p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--gray-500, #555);
+}
+
+.project-meta {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border, rgba(0,0,0,0.08));
+}
+
+.meta-item h4 {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-500, #666);
+    margin-bottom: 8px;
+}
+
+.meta-item p {
+    font-size: 0.8rem;
+    color: var(--gray-500, #555);
+}
+
+.project-role {
+    font-size: 0.8rem;
+    color: var(--gray-500, #555);
+    font-weight: 300;
+    margin-top: 16px;
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+    max-width: 640px;
+}
+
+.project-role strong {
+    color: var(--blue, #0066ff);
+    font-weight: 500;
+    margin-right: 6px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   MEDIA
+   ========================================== */
+
+.detail-media {
+    margin-top: 64px;
+}
+
+.detail-img-item {
+    max-width: 100%;
+    width: 100%;
+    display: block;
+    margin: 0 auto 2px;
+    object-fit: contain;
+    filter: none;
+    transition: opacity 0.4s;
+}
+
+.detail-img-item:hover {
+    opacity: 0.92;
+}
+
+.video-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto 2px;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-subtle, #f7f7f7);
+    border: 1px solid var(--border, rgba(0,0,0,0.08));
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.demo-link-container {
+    margin: 40px 0 56px;
+}
+
+.visit-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid var(--blue, #0066ff);
+    color: var(--blue, #0066ff);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.visit-btn:hover {
+    background: var(--blue, #0066ff);
+    color: var(--white, #fff);
+    box-shadow: 0 4px 20px var(--blue-glow, rgba(0,102,255,0.12));
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 900px) {
+    .project-display {
+        padding: 24px 20px 60px;
+    }
+
+    .work-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 28px 0;
+    }
+
+    .row-right {
+        line-height: 1.7;
+    }
+
+    .row-images {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .project-meta {
+        flex-direction: column;
+        gap: 24px;
+    }
+}

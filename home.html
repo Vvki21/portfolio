@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vicky Wang | Interaction Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+    <aside class="ommo-sidebar">
+        <a href="#" class="ommo-logo" onclick="showRecent(); return false;">✦</a>
+        <nav class="ommo-nav">
+            <a href="#" class="ommo-nav-link" id="nav-work" onclick="showRecent(); return false;">Work</a>
+            <a href="#" class="ommo-nav-link" onclick="showAbout(); return false;">About</a>
+        </nav>
+    </aside>
+
+    <div class="ommo-main">
+        <div id="projects">
+            <div id="recent-work" class="project-content active">
+                <div id="work-grid"></div>
+                <div class="gallery-intro" id="gallery-intro">
+                    <div class="intro-top">
+                        <p class="intro-hi">Hi, I'm Vicky! ✦</p>
+                        <p>Interaction Designer based in New York. I build interactive systems through embodied interaction, creative coding, and real-time media.</p>
+                        <br>
+                        <p>[school] NYU Interactive Media Arts</p>
+                        <p>[contact] <a href="mailto:wangrh1124@gmail.com">wangrh1124@gmail.com</a></p>
+                    </div>
+                    <div class="gallery-toggle">
+                        <div class="toggle-content" id="toggle-content">
+                            <p><b>[sector]</b><br>
+                                <button class="tag-btn active" data-filter="all" onclick="filterGallery('all')">all</button>
+                                <button class="tag-btn" data-filter="Interactive" onclick="filterGallery('Interactive')">interactive</button>
+                                <button class="tag-btn" data-filter="UI/UX" onclick="filterGallery('UI/UX')">ui/ux</button>
+                                <button class="tag-btn" data-filter="Film" onclick="filterGallery('Film')">film</button>
+                                <button class="tag-btn" data-filter="Photography" onclick="filterGallery('Photography')">photography</button>
+                            </p>
+                            <p><b>[theme]</b><br>
+                                <button class="tag-btn active" id="btn-night" onclick="setTheme('night')">night</button>
+                                <button class="tag-btn" id="btn-light" onclick="setTheme('light')">light</button>
+                            </p>
+                        </div>
+                        <button class="toggle-btn" id="toggle-btn" onclick="toggleFilters()">+ Toggle ⊙</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="project-detail" class="project-content" style="display: none;">
+                <div id="detail-body"></div>
+            </div>
+        </div>
+
+        <div id="about-page" style="display:none;">
+        <section class="about-section" id="about">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/me.jpeg" alt="Vicky Wang">
+                </div>
+                <div class="about-text">
+                    <h2 class="serif-title">Who I Am</h2>
+                    <div class="divider"></div>
+                    <p class="description">
+                        Building interactive systems through embodied interaction and real-time media.
+                        <br><br>
+                        Beyond my work, I enjoy skateboarding, climbing, hiking, tennis, surfing, calligraphy, drawing, and making live visuals.
+                    </p>
+                    <div class="info-cards">
+                        <div class="card">
+                            <h3>Academic</h3>
+                            <p>New York University<br>Major: Interactive Media Arts</p>
+                        </div>
+                        <div class="card">
+                            <h3>Tool Box</h3>
+                            <p>Figma, Adobe CC, TouchDesigner, Arduino, Blender, Unity, Fusion 360, HTML/CSS, JS, p5.js, Node.js</p>
+                        </div>
+                        <div class="card">
+                            <h3>Explore</h3>
+                            <p><a href="Resume_Vicky.pdf" target="_blank" class="about-link">Resume ↗</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+</html>
